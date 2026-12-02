@@ -16,7 +16,7 @@ const darkerGrotesque = Darker_Grotesque({
 })
 
 export const metadata: Metadata = {
-  title: 'Shane Williams | Lead Software Engineer',
+  title: 'Shane Williams | Senior Software Engineer',
   description:
     'Lead software engineer specializing in TypeScript, Go, React, and Node.js. Leading delivery of scalable systems from IoT platforms to web applications.',
 }

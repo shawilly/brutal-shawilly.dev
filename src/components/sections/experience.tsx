@@ -1,6 +1,7 @@
 import PAST_ROLES from '@/data/experience'
 import { Separator } from '@/components/ui/separator'
 import SKILLS from '@/data/skills'
+import { splitBold } from '@/lib/utils'
 
 const skills = SKILLS.flat()
   .map((skill) => skill.skills)
@@ -33,9 +34,11 @@ export default function Experience() {
                 </span>
               </div>
 
-              <p className="mt-2 font-[family-name:var(--font-darker-grotesque)] text-base font-semibold tracking-wide sm:text-lg">
-                {role.description}
-              </p>
+              {role.description && (
+                <p className="mt-2 font-[family-name:var(--font-darker-grotesque)] text-base font-semibold tracking-wide sm:text-lg">
+                  {role.description}
+                </p>
+              )}
 
               {role.technologies && (
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -53,7 +56,9 @@ export default function Experience() {
               <ul className="mt-4 list-inside list-disc space-y-1 text-sm sm:text-base">
                 {role.accomplishments.map((accomplishment, idx) => (
                   <li key={idx} className="leading-relaxed">
-                    {accomplishment}
+                    {splitBold(accomplishment).map((seg, j) =>
+                      seg.bold ? <strong key={j}>{seg.text}</strong> : seg.text,
+                    )}
                   </li>
                 ))}
               </ul>

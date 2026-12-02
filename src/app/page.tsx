@@ -35,7 +35,7 @@ export default function Home() {
         </h1>
 
         <p className="mt-2 text-lg font-semibold text-mainAccent dark:text-main sm:text-xl">
-          Lead Software Engineer
+          Senior Software Engineer (Team Lead)
         </p>
 
         <div className="mt-8 max-w-xl text-center text-base font-[family-name:var(--font-darker-grotesque)] font-semibold tracking-wide sm:text-xl">
@@ -58,8 +58,8 @@ export default function Home() {
           <div className="mb-10 w-full font-[family-name:var(--font-darker-grotesque)] text-base font-semibold tracking-wide sm:text-xl">
             <h2 className={sectionHeading}>About Me</h2>
             <p className="leading-relaxed">
-              I&apos;m <span className="font-bold">Shane Williams</span>, a lead
-              software engineer with over 7 years experience building
+              I&apos;m <span className="font-bold">Shane Williams</span>, a senior
+              software engineer and team lead with over 7 years experience building
               production systems. I specialize in{' '}
               <span className="text-mainAccent dark:text-main">
                 TypeScript, Go, React, and Node.js
@@ -67,13 +67,12 @@ export default function Home() {
               , with a focus on scalable architectures and clean code.
             </p>
             <p className="mt-4 leading-relaxed">
-              Currently at ResourceKraft, I lead a small engineering team
+              Currently at Full Stack Energy (formerly ResourceKraft), I lead a small engineering team
               delivering an enterprise IoT energy management platform. I own
               the architecture, the delivery, and production operations, and
               work directly with the client from roadmap through release. The
-              platform processes real-time data from thousands of devices and
-              is sold to commercial clients at six-figure annual contract
-              values. Previously at BioRender, I helped scale internal
+              platform processes real-time data from thousands of devices.
+              Previously at BioRender, I helped scale internal
               tooling for a platform used by millions of scientists
               worldwide.
             </p>

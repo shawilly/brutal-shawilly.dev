@@ -1,5 +1,16 @@
 import {
-  SiAmazon,
+  SiAmazonwebservices,
+  SiAuth0,
+  SiClaude,
+  SiEclipsemosquitto,
+  SiFastapi,
+  SiGithubactions,
+  SiHeroku,
+  SiHubspot,
+  SiInfluxdb,
+  SiIntercom,
+  SiPython,
+  SiZendesk,
   SiCss3,
   SiDocker,
   SiExpo,
@@ -112,6 +123,36 @@ const SKILLS: {
           'Efficient, statically typed language for backend and systems programming.',
       },
       {
+        skill: 'python',
+        icon: SiPython,
+        description: 'Language for services, data tooling, and LLM agents.',
+      },
+      {
+        skill: 'fastapi',
+        icon: SiFastapi,
+        description: 'Python web framework for typed, async APIs.',
+      },
+      {
+        skill: 'influxdb',
+        icon: SiInfluxdb,
+        description: 'Time-series database for high-volume sensor data.',
+      },
+      {
+        skill: 'mosquitto',
+        icon: SiEclipsemosquitto,
+        description: 'MQTT broker for IoT device messaging.',
+      },
+      {
+        skill: 'claude api',
+        icon: SiClaude,
+        description: 'Anthropic API for building LLM-powered agents.',
+      },
+      {
+        skill: 'auth0',
+        icon: SiAuth0,
+        description: 'Hosted identity platform for authentication and SSO.',
+      },
+      {
         skill: 'redis',
         icon: SiRedis,
         description: 'In-memory data store for caching and message brokering.',
@@ -138,7 +179,7 @@ const SKILLS: {
       },
       {
         skill: 'aws',
-        icon: SiAmazon,
+        icon: SiAmazonwebservices,
         description: 'Cloud computing platform for scalable applications.',
       },
       {
@@ -183,6 +224,16 @@ const SKILLS: {
         description: 'High-performance monorepo build system.',
       },
       {
+        skill: 'github actions',
+        icon: SiGithubactions,
+        description: 'CI/CD workflows for testing and deploying code.',
+      },
+      {
+        skill: 'heroku',
+        icon: SiHeroku,
+        description: 'Platform as a service for deploying apps.',
+      },
+      {
         skill: 'git',
         icon: SiGit,
         description: 'Distributed version control system.',
@@ -202,6 +253,26 @@ const SKILLS: {
         icon: SiLinux,
         description:
           'Open-source operating system used in servers and development environments.',
+      },
+    ],
+  },
+  {
+    field: 'Integrations',
+    skills: [
+      {
+        skill: 'hubspot',
+        icon: SiHubspot,
+        description: 'CRM platform; built apps and agents on its API.',
+      },
+      {
+        skill: 'zendesk',
+        icon: SiZendesk,
+        description: 'Support platform; automated workflows and migrations.',
+      },
+      {
+        skill: 'intercom',
+        icon: SiIntercom,
+        description: 'Customer messaging platform; built custom bots.',
       },
     ],
   },

@@ -16,6 +16,7 @@ import {
   OPEN_SOURCE_PROJECTS,
   EDUCATION,
 } from '@/data/resume'
+import { splitBold } from '@/lib/utils'
 
 const colors = {
   primary: '#1a1a1a',
@@ -105,7 +106,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    marginBottom: 4,
+    marginBottom: 2,
   },
   companyRole: {
     flex: 1,
@@ -115,22 +116,23 @@ const styles = StyleSheet.create({
     fontFamily: 'Helvetica-Bold',
     color: colors.primary,
   },
+  location: {
+    fontSize: 11,
+    color: colors.primary,
+  },
   roleName: {
     fontSize: 10,
     color: colors.accent,
+    fontFamily: 'Helvetica-BoldOblique',
+    marginBottom: 4,
+  },
+  bold: {
     fontFamily: 'Helvetica-Bold',
-    marginTop: 2,
   },
   dateRange: {
     fontSize: 9,
     color: colors.light,
     textAlign: 'right',
-  },
-  experienceDescription: {
-    fontSize: 9,
-    color: colors.secondary,
-    marginTop: 4,
-    marginBottom: 6,
   },
   accomplishmentsList: {
     paddingLeft: 12,
@@ -143,20 +145,6 @@ const styles = StyleSheet.create({
   },
   bullet: {
     color: colors.accent,
-  },
-  techStack: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 4,
-    marginTop: 6,
-  },
-  techTag: {
-    fontSize: 8,
-    backgroundColor: '#f5f5f5',
-    color: colors.secondary,
-    paddingVertical: 2,
-    paddingHorizontal: 6,
-    borderRadius: 2,
   },
   skillsGrid: {
     flexDirection: 'row',
@@ -269,34 +257,27 @@ export function ResumePDF() {
           ).map((role, index) => (
             <View key={index} style={styles.experienceItem} wrap={false}>
               <View style={styles.experienceHeader}>
-                <View style={styles.companyRole}>
+                <Text style={styles.companyRole}>
                   <Text style={styles.companyName}>{role.company}</Text>
-                  <Text style={styles.roleName}>{role.role}</Text>
-                </View>
+                  <Text style={styles.location}>, {role.location}</Text>
+                </Text>
                 <Text style={styles.dateRange}>
                   {role.startDate} – {role.endDate}
                 </Text>
               </View>
-              <Text style={styles.experienceDescription}>
-                {role.description}
-              </Text>
+              <Text style={styles.roleName}>{role.role}</Text>
               <View style={styles.accomplishmentsList}>
                 {role.accomplishments.map((accomplishment, i) => (
                   <Text key={i} style={styles.accomplishment}>
                     <Text style={styles.bullet}>• </Text>
-                    {accomplishment}
+                    {splitBold(accomplishment).map((seg, j) => (
+                      <Text key={j} style={seg.bold ? styles.bold : undefined}>
+                        {seg.text}
+                      </Text>
+                    ))}
                   </Text>
                 ))}
               </View>
-              {role.technologies && (
-                <View style={styles.techStack}>
-                  {role.technologies.map((tech, i) => (
-                    <Text key={i} style={styles.techTag}>
-                      {tech}
-                    </Text>
-                  ))}
-                </View>
-              )}
             </View>
           ))}
         </View>
